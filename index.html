@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lapanganin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="sidebar__brand">
+          <div class="brand-icon">L</div>
+          <div class="brand-text">
+            <span class="brand-name">Lapanganin</span>
+            <span class="brand-tagline">Booking Management</span>
+          </div>
+        </div>
+        <nav class="sidebar__nav" aria-label="Navigasi utama">
+          <a class="nav-link active" href="#">
+            <span class="nav-icon" aria-hidden="true">🏠</span>
+            Dashboard
+          </a>
+          <a class="nav-link" href="#jadwal">
+            <span class="nav-icon" aria-hidden="true">📅</span>
+            Jadwal Lapangan
+          </a>
+          <a class="nav-link" href="#keuangan">
+            <span class="nav-icon" aria-hidden="true">📈</span>
+            Laporan
+          </a>
+          <a class="nav-link" href="#inventori">
+            <span class="nav-icon" aria-hidden="true">🛠️</span>
+            Fasilitas
+          </a>
+          <a class="nav-link" href="#admin">
+            <span class="nav-icon" aria-hidden="true">👥</span>
+            Tim &amp; Admin
+          </a>
+        </nav>
+        <div class="sidebar__footer">
+          <div class="upgrade-card">
+            <p>Butuh lebih banyak venue?</p>
+            <button class="btn btn-secondary">Upgrade Paket</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <p class="topbar__eyebrow">Ringkasan Hari Ini</p>
+            <h1>Dashboard Penyewaan Lapangan</h1>
+          </div>
+          <div class="topbar__actions">
+            <label class="search-field">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" placeholder="Cari booking, pelanggan, atau venue" />
+            </label>
+            <button class="btn btn-light">+ Booking Baru</button>
+            <button class="btn btn-primary">Ekspor Laporan</button>
+            <div class="user-chip">
+              <span class="user-avatar" aria-hidden="true">AR</span>
+              <div>
+                <span class="user-name">Arini Rahma</span>
+                <span class="user-role">Super Admin</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="metric-grid" aria-label="Ringkasan performa">
+          <article class="metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">📆</span>
+              <span class="metric-label">Total Booking</span>
+            </div>
+            <p class="metric-value" data-metric="bookings">128</p>
+            <p class="metric-trend positive">▲ 14% dibanding minggu lalu</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">💰</span>
+              <span class="metric-label">Pendapatan</span>
+            </div>
+            <p class="metric-value">Rp 86,4 Juta</p>
+            <p class="metric-trend positive">▲ 6,2% MoM</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">⏱️</span>
+              <span class="metric-label">Jam Terpakai</span>
+            </div>
+            <p class="metric-value">342 Jam</p>
+            <p class="metric-trend">80% okupansi</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-header">
+              <span class="metric-icon">⭐</span>
+              <span class="metric-label">Rating Pelanggan</span>
+            </div>
+            <p class="metric-value">4,82</p>
+            <p class="metric-trend positive">+0,12 dalam 30 hari</p>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel panel--large" id="jadwal" aria-labelledby="panel-booking">
+            <div class="panel-header">
+              <div>
+                <h2 id="panel-booking">Jadwal Booking</h2>
+                <p class="panel-description">Pantau booking yang terkonfirmasi dan menunggu pembayaran.</p>
+              </div>
+              <div class="chip-group" role="group" aria-label="Filter jadwal">
+                <button class="chip active" data-range="today">Hari Ini</button>
+                <button class="chip" data-range="tomorrow">Besok</button>
+                <button class="chip" data-range="week">7 Hari</button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="booking-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Tim</th>
+                    <th>Olahraga</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="booking-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="panel-occupancy">
+            <div class="panel-header">
+              <div>
+                <h2 id="panel-occupancy">Kapasitas Lapangan</h2>
+                <p class="panel-description">Cek tingkat pemakaian fasilitas favorit.</p>
+              </div>
+              <button class="btn btn-light" data-action="refresh-occupancy">Refresh</button>
+            </div>
+            <ul class="occupancy-list" id="occupancy-list" aria-live="polite"></ul>
+            <div class="panel-footer">
+              <p>Rata-rata okupansi harian: <strong>78%</strong></p>
+              <a class="link" href="#">Lihat detail laporan okupansi</a>
+            </div>
+          </section>
+
+          <section class="panel" id="keuangan" aria-labelledby="panel-revenue">
+            <div class="panel-header">
+              <div>
+                <h2 id="panel-revenue">Pendapatan Bulanan</h2>
+                <p class="panel-description">Perbandingan 4 lapangan paling aktif.</p>
+              </div>
+              <select class="select" id="period-select" aria-label="Pilih periode">
+                <option value="mtd" selected>Bulan Berjalan</option>
+                <option value="last">Bulan Lalu</option>
+              </select>
+            </div>
+            <div class="bar-chart" role="img" aria-label="Performa pendapatan per lapangan">
+              <div class="bar" data-field="Arena Utama">
+                <span class="bar-label">Arena Utama</span>
+                <div class="bar-track"><span class="bar-value" style="width: 82%"></span></div>
+                <span class="bar-amount">Rp 23,4 Jt</span>
+              </div>
+              <div class="bar" data-field="Bimasakti Futsal">
+                <span class="bar-label">Bimasakti Futsal</span>
+                <div class="bar-track"><span class="bar-value" style="width: 68%"></span></div>
+                <span class="bar-amount">Rp 19,6 Jt</span>
+              </div>
+              <div class="bar" data-field="Satria Badminton">
+                <span class="bar-label">Satria Badminton</span>
+                <div class="bar-track"><span class="bar-value" style="width: 54%"></span></div>
+                <span class="bar-amount">Rp 15,1 Jt</span>
+              </div>
+              <div class="bar" data-field="Galaxy Basket">
+                <span class="bar-label">Galaxy Basket</span>
+                <div class="bar-track"><span class="bar-value" style="width: 41%"></span></div>
+                <span class="bar-amount">Rp 11,3 Jt</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel--large" aria-labelledby="panel-activity">
+            <div class="panel-header">
+              <div>
+                <h2 id="panel-activity">Aktivitas Terbaru</h2>
+                <p class="panel-description">Catatan singkat otomatis dari sistem.</p>
+              </div>
+              <button class="btn btn-light" data-action="mark-read">Tandai Dibaca</button>
+            </div>
+            <ul class="activity-list" id="activity-list"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
